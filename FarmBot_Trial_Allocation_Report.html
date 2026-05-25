@@ -1,0 +1,2550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benderbrook Farms — Trial Allocation Plan 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soil:    #1a1208;
+            --earth:   #2d1f0e;
+            --loam:    #3d2b14;
+            --clay:    #6b3f1a;
+            --straw:   #c9a96e;
+            --cream:   #f5ead8;
+            --offwhite:#faf6ef;
+            --sand:    #e8d5b0;
+            --green:   #2d5a27;
+            --green-lt:#4a8a42;
+            --water:   #1a4a6e;
+            --water-lt:#2d7ab5;
+            --danger:  #8b1a1a;
+            --gold:    #c9960a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--offwhite);
+            color: var(--soil);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: var(--soil);
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(201,169,110,0.04) 40px, rgba(201,169,110,0.04) 41px),
+                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(201,169,110,0.04) 40px, rgba(201,169,110,0.04) 41px);
+            color: var(--cream);
+            padding: 4rem 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+        }
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            gap: 2rem;
+        }
+        .hero-eyebrow {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--straw);
+            margin-bottom: 1rem;
+            opacity: 0.85;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .hero h1 span { color: var(--straw); }
+        .hero-sub {
+            font-size: 0.95rem;
+            color: rgba(245,234,216,0.65);
+            max-width: 520px;
+        }
+        .hero-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.8rem;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+        .pill-green  { background: rgba(45,90,39,0.9);  color: #b8e0b3; border: 1px solid rgba(74,138,66,0.4); }
+        .pill-water  { background: rgba(26,74,110,0.9); color: #a8d4f0; border: 1px solid rgba(45,122,181,0.4); }
+        .hero-meta {
+            text-align: right;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: rgba(201,169,110,0.6);
+            line-height: 2;
+        }
+        .hero-meta strong { color: var(--straw); display: block; font-size: 1.1rem; font-family: 'Playfair Display', serif; }
+
+        /* ── LAYOUT ── */
+        .page { max-width: 1400px; margin: 0 auto; padding: 2.5rem; }
+
+        /* ── SECTION LABEL ── */
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--straw);
+            background: var(--soil);
+            display: inline-block;
+            padding: 0.25rem 0.8rem;
+            border-radius: 2px;
+            margin-bottom: 1rem;
+        }
+
+        /* ── EXPLAINER CARDS ── */
+        .explainer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        @media (max-width: 860px) { .explainer-grid { grid-template-columns: 1fr; } }
+
+        .explainer {
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .explainer-bio {
+            background: var(--green);
+            color: var(--cream);
+        }
+        .explainer-water {
+            background: var(--water);
+            color: var(--cream);
+        }
+        .explainer::after {
+            content: '';
+            position: absolute;
+            bottom: -30px; right: -30px;
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            opacity: 0.12;
+        }
+        .explainer-bio::after  { background: #b8e0b3; }
+        .explainer-water::after { background: #a8d4f0; }
+
+        .explainer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .explainer p { font-size: 0.88rem; opacity: 0.88; margin-bottom: 0.75rem; }
+        .explainer ul { padding-left: 1.1rem; }
+        .explainer li { font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.5rem; }
+        .explainer strong { opacity: 1; }
+
+        /* ── FIELD CARD ── */
+        .field-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 24px rgba(26,18,8,0.07), 0 1px 4px rgba(26,18,8,0.05);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.5s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .field-card:nth-child(2) { animation-delay: 0.1s; }
+        .field-card:nth-child(3) { animation-delay: 0.2s; }
+
+        .field-header {
+            padding: 1.6rem 2rem 1.2rem;
+            border-bottom: 1px solid rgba(26,18,8,0.06);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .field-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--soil);
+        }
+        .field-header p {
+            font-size: 0.8rem;
+            color: #6b5c4a;
+            margin-top: 0.25rem;
+        }
+        .lidar-chip {
+            background: #eef6ff;
+            border: 1px solid #bdd7f0;
+            color: var(--water);
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+
+        .map-wrap {
+            height: 580px;
+            width: 100%;
+        }
+        .map-wrap > div, .map-wrap iframe { height: 580px !important; width: 100% !important; }
+
+        /* ── POINTS TABLE ── */
+        .points-section { padding: 1.5rem 2rem 2rem; }
+        .points-section h4 {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #8a7560;
+            margin-bottom: 1rem;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        thead tr { border-bottom: 2px solid var(--sand); }
+        thead th {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #8a7560;
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+            font-weight: 500;
+        }
+        tbody tr { border-bottom: 1px solid rgba(232,213,176,0.5); transition: background 0.15s; }
+        tbody tr:hover { background: rgba(232,213,176,0.2); }
+        tbody td { padding: 0.65rem 0.75rem; font-size: 0.82rem; vertical-align: middle; }
+        tbody tr:last-child { border-bottom: none; }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .tag-bio   { background: #eaf5e9; color: var(--green); border: 1px solid #c3dfc0; }
+        .tag-water { background: #e7f0f9; color: var(--water); border: 1px solid #b5d0ea; }
+
+        .coord { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: #5a4a38; }
+        .zone-name { font-weight: 500; color: var(--soil); }
+        .rationale { color: #6b5c4a; font-size: 0.79rem; max-width: 380px; }
+
+        .dot {
+            display: inline-block;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            margin-right: 0.4rem;
+            flex-shrink: 0;
+        }
+        .dot-sand   { background: #e8943a; }
+        .dot-loam   { background: #4a8a42; }
+        .dot-clay   { background: #7b52a8; }
+        .dot-ditch  { background: #b82020; }
+
+        /* ── CANDIDATE SECTION ── */
+        .candidates-header {
+            background: var(--loam);
+            color: var(--cream);
+            border-radius: 16px 16px 0 0;
+            padding: 2rem 2rem 1.5rem;
+        }
+        .candidates-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.4rem;
+        }
+        .candidates-header p { font-size: 0.85rem; opacity: 0.75; }
+        .candidates-body {
+            background: white;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 2px 24px rgba(26,18,8,0.07);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+        }
+        .candidate-item {
+            border-bottom: 1px solid var(--sand);
+        }
+        .candidate-item:last-child { border-bottom: none; }
+        .candidate-item-header {
+            padding: 1.4rem 2rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .candidate-item-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            flex: 1;
+        }
+        .rank-badge {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            background: var(--sand);
+            color: var(--loam);
+            border: 1px solid #c9a96e;
+        }
+        .cand-map-wrap {
+            height: 480px;
+            width: 100%;
+        }
+        .cand-map-wrap > div, .cand-map-wrap iframe { height: 480px !important; width: 100% !important; }
+
+        /* ── RANKINGS ── */
+        .rankings-card {
+            background: var(--soil);
+            color: var(--cream);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+        }
+        .rankings-head {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid rgba(201,169,110,0.2);
+        }
+        .rankings-head h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--straw);
+        }
+        .rankings-head p { font-size: 0.82rem; opacity: 0.6; margin-top: 0.4rem; }
+        .rankings-table { width: 100%; border-collapse: collapse; }
+        .rankings-table thead th {
+            background: rgba(201,169,110,0.1);
+            color: var(--straw);
+            padding: 0.7rem 1rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(201,169,110,0.15);
+        }
+        .rankings-table tbody tr { border-bottom: 1px solid rgba(201,169,110,0.08); transition: background 0.15s; }
+        .rankings-table tbody tr:hover { background: rgba(201,169,110,0.05); }
+        .rankings-table tbody tr.top { background: rgba(45,90,39,0.25); }
+        .rankings-table tbody td { padding: 0.7rem 1rem; font-size: 0.82rem; color: rgba(245,234,216,0.8); }
+        .rank-num { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--straw); }
+        .score-chip {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            background: rgba(201,169,110,0.15);
+            color: var(--straw);
+            border: 1px solid rgba(201,169,110,0.25);
+        }
+        .score-chip.best { background: rgba(45,90,39,0.5); color: #b8e0b3; border-color: rgba(74,138,66,0.4); }
+
+        /* ── METHODS ── */
+        .methods-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 24px rgba(26,18,8,0.07);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+        }
+        .methods-head {
+            background: var(--cream);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--sand);
+        }
+        .methods-head h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+        }
+        .methods-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        @media (max-width: 720px) { .methods-body { grid-template-columns: 1fr; } }
+        .method-col { padding: 1.8rem 2rem; }
+        .method-col:first-child { border-right: 1px solid var(--sand); }
+        .method-col h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .method-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            align-items: flex-start;
+        }
+        .method-icon {
+            font-size: 0.9rem;
+            margin-top: 0.15rem;
+            flex-shrink: 0;
+        }
+        .method-text { font-size: 0.83rem; color: #4a3c2e; }
+        .method-text strong { color: var(--soil); font-weight: 500; }
+
+        /* ── FOOTER ── */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #b0a090;
+        }
+        .footer-line {
+            width: 40px;
+            height: 2px;
+            background: var(--straw);
+            margin: 0 auto 1rem;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-inner">
+        <div>
+            <div class="hero-eyebrow">Benderbrook Farms · Season 2026 · Agronomy Trial Design</div>
+            <h1>Soil Biology &amp;<br><span>Nitrogen Runoff</span><br>Trial Allocation</h1>
+            <p class="hero-sub">SoilOptix texture stratification · Ontario LiDAR ditch detection · Prepared for Monday Strategy Review</p>
+            <div class="hero-badges">
+                <span class="pill pill-green">🌱 My Trials — Soil Biology · 3 Texture Zones</span>
+                <span class="pill pill-water">🧪 Coworker — Nitrogen Runoff · Ditch Monitoring</span>
+            </div>
+        </div>
+        <div class="hero-meta">
+            <strong>2026</strong>
+            Season<br>
+            5 Fields<br>
+            Evaluated<br>
+            LiDAR Verified
+        </div>
+    </div>
+</div>
+
+<div class="page">
+
+    <!-- WHY THESE SITES -->
+    <div class="explainer-grid" style="margin-top:2.5rem;">
+        <div class="explainer explainer-bio">
+            <h3>🌱 My Trials — Why These Soil Biology Sites?</h3>
+            
+<p>These three soil sampling locations represent the full <strong>texture gradient</strong> across each field —
+from sandy, low-retention soils to heavy clay. Matching texture zones between the robot and control fields
+allows direct biological comparisons that aren't confounded by soil type.</p>
+<ul>
+  <li><strong>Sandy Zone:</strong> Fast drainage, low nutrient retention. Microbial communities here are often
+  less diverse and more drought-stressed. These points reveal whether robotic precision application improves
+  biology in typically underperforming soils.</li>
+  <li><strong>Silty / Loam Zone:</strong> The scientific baseline — moderate drainage, moderate CEC, and
+  typically the most stable microbial activity. Comparing Solvita CO₂ burst and 16S rRNA results here
+  isolates the fertilization method as the key variable.</li>
+  <li><strong>Clay-Heavy Zone:</strong> High water and nutrient storage, but also compaction risk.
+  Earthworm populations and β-glucosidase enzyme activity tend to peak here — but may be suppressed
+  by over-application. Critical for detecting fertilizer rate effects on biology.</li>
+</ul>
+<p>Sampling all three zones at V6, VT, and R3 will reveal whether robot-applied fertilizer shifts microbial
+communities differently by texture — directly informing variable-rate prescriptions next season.</p>
+
+        </div>
+        <div class="explainer explainer-water">
+            <h3>🧪 How LiDAR Finds the Ditch</h3>
+            
+<p>The red marker is placed on the <strong>field edge where LiDAR detects the sharpest elevation drop</strong>
+— the physical signature of a drainage ditch. The script samples ~60 points along the field perimeter,
+pairs each with a point 55m outside, downloads a LiDAR elevation strip from Ontario's DTM service,
+and picks the location where the ground falls away most steeply outside the field.</p>
+<ul>
+  <li><strong>Why the ditch?</strong> Nitrate-N moves laterally through the soil and concentrates in
+  field-edge ditches. Ditch water integrates nitrogen loss from the entire contributing area upslope.</li>
+  <li><strong>Robot vs. Control:</strong> Paired ditch monitoring on both fields gives a direct side-by-side
+  comparison of N loss under precision vs. conventional application.</li>
+  <li><strong>Timing:</strong> Sample immediately after rain events &gt;15mm and during dry baseline periods.
+  The event-peak to baseline ratio shows how much applied N is being lost vs. held in the profile.</li>
+  <li><strong>What to measure:</strong> Nitrate-N (NO₃⁻), Ammonium-N (NH₄⁺), Electrical Conductivity.
+  GPS-log each sample so results can be spatially linked back to the SoilOptix texture zones.</li>
+</ul>
+
+        </div>
+    </div>
+
+    <!-- ROBOT FIELD -->
+    <div class="section-label">Primary Trial — Robot Application</div>
+    <div class="field-card">
+        <div class="field-header">
+            <div>
+                <h2>🤖 Robot Application Field (Tim60)</h2>
+                <p>Precision robotic fertilization · SoilOptix texture stratification · Yellow outline = field boundary</p>
+            </div>
+            <span class="lidar-chip">🛰 Ditch verified via GPS coordinate</span>
+        </div>
+        <div class="map-wrap"><div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_29b4fd867b222ca50c9fcff8d92a2948 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_29b4fd867b222ca50c9fcff8d92a2948&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_29b4fd867b222ca50c9fcff8d92a2948 = L.map(
+                &quot;map_29b4fd867b222ca50c9fcff8d92a2948&quot;,
+                {
+                    center: [43.32211594085702, -80.74505523824655],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 16,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_8e9deb863346de2e5c18027d66325afc = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 18,
+  &quot;maxNativeZoom&quot;: 18,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;Esri&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_8e9deb863346de2e5c18027d66325afc.addTo(map_29b4fd867b222ca50c9fcff8d92a2948);
+        
+    
+            var polygon_78ed88f25d9cba3a8aea64a9fa21dc1d = L.polygon(
+                [[43.323094923, -80.749161298], [43.323345627, -80.748512756], [43.323470835, -80.748123732], [43.324065531, -80.746265054], [43.324315738, -80.745400651], [43.324220807, -80.745228375], [43.323967911, -80.744884089], [43.323272733, -80.744066819], [43.323146381, -80.743937847], [43.322419874, -80.743207064], [43.322041007, -80.742906494], [43.32008538, -80.742180933], [43.319738415, -80.742052906], [43.319423063, -80.74196791], [43.319297487, -80.742184265], [43.319266166, -80.742270726], [43.319140977, -80.742659735], [43.318702856, -80.744042836], [43.317951766, -80.746419986], [43.31795234, -80.746678965], [43.318962085, -80.747235906], [43.321013083, -80.748349714], [43.322685313, -80.74920615], [43.322748345, -80.749205891], [43.322811376, -80.749205632], [43.323094923, -80.749161298]],
+                {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#FFD700&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#FFD700&quot;, &quot;fillOpacity&quot;: 0.06, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2.5}
+            ).addTo(map_29b4fd867b222ca50c9fcff8d92a2948);
+        
+    
+            var marker_e8718dad4c8370737d389066c995b4c9 = L.marker(
+                [43.321067598, -80.744507733],
+                {
+}
+            ).addTo(map_29b4fd867b222ca50c9fcff8d92a2948);
+        
+    
+            var icon_fc9cb0d1c8014ca0df78b95fe5464e31 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_773bbf4f9c53f10257225b4b16fd6801 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_c1405b14f70277513d1909100c6cd7cf = $(`&lt;div id=&quot;html_c1405b14f70277513d1909100c6cd7cf&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Sandy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 48.8% | Silt: 40.5% | Clay: 10.7% | Fast-draining, low nutrient retention. Tests biology in moisture-stressed soils.&lt;/div&gt;`)[0];
+                popup_773bbf4f9c53f10257225b4b16fd6801.setContent(html_c1405b14f70277513d1909100c6cd7cf);
+            
+        
+
+        marker_e8718dad4c8370737d389066c995b4c9.bindPopup(popup_773bbf4f9c53f10257225b4b16fd6801)
+        ;
+
+        
+    
+    
+            marker_e8718dad4c8370737d389066c995b4c9.bindTooltip(
+                `&lt;div&gt;
+                     Sandy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_e8718dad4c8370737d389066c995b4c9.setIcon(icon_fc9cb0d1c8014ca0df78b95fe5464e31);
+            
+    
+            var marker_8067d31924a5aaad5e39e15c84065d2c = L.marker(
+                [43.323313447, -80.748210716],
+                {
+}
+            ).addTo(map_29b4fd867b222ca50c9fcff8d92a2948);
+        
+    
+            var icon_2388d322d204433a4eb41b1b0fb1f8ed = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_0c302b1b0c3efa19b1e3edfd1d28f6f3 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_b6b69e9e990039f39c303beb5e901b5d = $(`&lt;div id=&quot;html_b6b69e9e990039f39c303beb5e901b5d&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Silty / Balanced Loam Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 49.3% | Silt: 39.6% | Clay: 11.1% | Balanced drainage and CEC. Scientific baseline for cross-field comparison.&lt;/div&gt;`)[0];
+                popup_0c302b1b0c3efa19b1e3edfd1d28f6f3.setContent(html_b6b69e9e990039f39c303beb5e901b5d);
+            
+        
+
+        marker_8067d31924a5aaad5e39e15c84065d2c.bindPopup(popup_0c302b1b0c3efa19b1e3edfd1d28f6f3)
+        ;
+
+        
+    
+    
+            marker_8067d31924a5aaad5e39e15c84065d2c.bindTooltip(
+                `&lt;div&gt;
+                     Silty / Balanced Loam Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_8067d31924a5aaad5e39e15c84065d2c.setIcon(icon_2388d322d204433a4eb41b1b0fb1f8ed);
+            
+    
+            var marker_0d96ba0672b7e10c939f048784bec75d = L.marker(
+                [43.319770709, -80.742398088],
+                {
+}
+            ).addTo(map_29b4fd867b222ca50c9fcff8d92a2948);
+        
+    
+            var icon_09761d54879e3f9925168a6aed81fd6b = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_20b80a60077d448ebc3e779799a4e40f = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_3b1a182357580e03ca860e9fa269a5b2 = $(`&lt;div id=&quot;html_3b1a182357580e03ca860e9fa269a5b2&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Clay-Heavy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 40.9% | Silt: 46.3% | Clay: 12.8% | High water/nutrient retention. Tests earthworm density and enzyme activity.&lt;/div&gt;`)[0];
+                popup_20b80a60077d448ebc3e779799a4e40f.setContent(html_3b1a182357580e03ca860e9fa269a5b2);
+            
+        
+
+        marker_0d96ba0672b7e10c939f048784bec75d.bindPopup(popup_20b80a60077d448ebc3e779799a4e40f)
+        ;
+
+        
+    
+    
+            marker_0d96ba0672b7e10c939f048784bec75d.bindTooltip(
+                `&lt;div&gt;
+                     Clay-Heavy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_0d96ba0672b7e10c939f048784bec75d.setIcon(icon_09761d54879e3f9925168a6aed81fd6b);
+            
+    
+            var marker_a4a5716aabbef9ccb9835cdce537467d = L.marker(
+                [43.324312009428084, -80.74510441598622],
+                {
+}
+            ).addTo(map_29b4fd867b222ca50c9fcff8d92a2948);
+        
+    
+            var icon_2d887f58408947053c694d658625cad8 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;tint&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_1443074f0084ce5f1405a7309ec98a0f = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_7a3682d7f0016e56fb2a7aca1c6277bd = $(`&lt;div id=&quot;html_7a3682d7f0016e56fb2a7aca1c6277bd&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;🧪 Ditch Nitrogen Sampling — 🤖 Robot Application Field (Tim60)&lt;/b&gt;&lt;br&gt;&lt;i&gt;🧪 Coworker — N Runoff&lt;/i&gt;&lt;br&gt;&lt;br&gt;Verified field ditch with consistent water. Sample after rain &amp;gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.&lt;/div&gt;`)[0];
+                popup_1443074f0084ce5f1405a7309ec98a0f.setContent(html_7a3682d7f0016e56fb2a7aca1c6277bd);
+            
+        
+
+        marker_a4a5716aabbef9ccb9835cdce537467d.bindPopup(popup_1443074f0084ce5f1405a7309ec98a0f)
+        ;
+
+        
+    
+    
+            marker_a4a5716aabbef9ccb9835cdce537467d.bindTooltip(
+                `&lt;div&gt;
+                     🧪 Ditch Nitrogen Sampling — 🤖 Robot Application Field (Tim60)
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_a4a5716aabbef9ccb9835cdce537467d.setIcon(icon_2d887f58408947053c694d658625cad8);
+            
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+        <div class="points-section">
+            <h4>Sample Point Summary</h4>
+            <table>
+                <thead><tr><th>Who</th><th>Zone</th><th>Latitude</th><th>Longitude</th><th>Rationale</th></tr></thead>
+                <tbody>
+                
+                <tr>
+                    <td><span class="tag tag-bio">🌱 Mine</span></td>
+                    <td>
+                        <span class="dot dot-sand"></span>
+                        <span class="zone-name">Sandy Zone</span>
+                    </td>
+                    <td><span class="coord">43.32107</span></td>
+                    <td><span class="coord">-80.74451</span></td>
+                    <td><span class="rationale">Sand: 48.8% | Silt: 40.5% | Clay: 10.7% | Fast-draining, low nutrient retention. Tests biology in moisture-stressed soils.</span></td>
+                </tr>
+                
+                <tr>
+                    <td><span class="tag tag-bio">🌱 Mine</span></td>
+                    <td>
+                        <span class="dot dot-loam"></span>
+                        <span class="zone-name">Silty / Balanced Loam Zone</span>
+                    </td>
+                    <td><span class="coord">43.32331</span></td>
+                    <td><span class="coord">-80.74821</span></td>
+                    <td><span class="rationale">Sand: 49.3% | Silt: 39.6% | Clay: 11.1% | Balanced drainage and CEC. Scientific baseline for cross-field comparison.</span></td>
+                </tr>
+                
+                <tr>
+                    <td><span class="tag tag-bio">🌱 Mine</span></td>
+                    <td>
+                        <span class="dot dot-clay"></span>
+                        <span class="zone-name">Clay-Heavy Zone</span>
+                    </td>
+                    <td><span class="coord">43.31977</span></td>
+                    <td><span class="coord">-80.74240</span></td>
+                    <td><span class="rationale">Sand: 40.9% | Silt: 46.3% | Clay: 12.8% | High water/nutrient retention. Tests earthworm density and enzyme activity.</span></td>
+                </tr>
+                
+                <tr>
+                    <td><span class="tag tag-water">🧪 Coworker</span></td>
+                    <td>
+                        <span class="dot dot-ditch"></span>
+                        <span class="zone-name">🧪 Ditch Nitrogen Sampling — 🤖 Robot Application Field (Tim60)</span>
+                    </td>
+                    <td><span class="coord">43.32431</span></td>
+                    <td><span class="coord">-80.74510</span></td>
+                    <td><span class="rationale">Verified field ditch with consistent water. Sample after rain &gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.</span></td>
+                </tr>
+                
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CONTROL FIELD -->
+    <div class="section-label">Primary Trial — Control Field</div>
+    <div class="field-card">
+        <div class="field-header">
+            <div>
+                <h2>🌾 Control Application Field (Hailey's 60)</h2>
+                <p>Conventional application control · Texture-matched to Tim60 · Yellow outline = field boundary</p>
+            </div>
+            <span class="lidar-chip">🛰 Ditch verified via GPS coordinate</span>
+        </div>
+        <div class="map-wrap"><div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_a3218284202d8632edd47317e309776f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_a3218284202d8632edd47317e309776f&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_a3218284202d8632edd47317e309776f = L.map(
+                &quot;map_a3218284202d8632edd47317e309776f&quot;,
+                {
+                    center: [43.310822858844105, -80.74487952435273],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 16,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_be2f0ea69f42183944d34593bea65117 = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 18,
+  &quot;maxNativeZoom&quot;: 18,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;Esri&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_be2f0ea69f42183944d34593bea65117.addTo(map_a3218284202d8632edd47317e309776f);
+        
+    
+            var polygon_3f2d32bcdeb219939fcd3bcd73ffa35e = L.polygon(
+                [[43.3089044382, -80.7454218279], [43.3078404381, -80.7488356266], [43.3079668802, -80.749007732], [43.3088188478, -80.7494789548], [43.3120371337, -80.7511489529], [43.3120686495, -80.7511488244], [43.3121316811, -80.7511485672], [43.3123520098, -80.7510181893], [43.3124462753, -80.7508883254], [43.3127593613, -80.7499375285], [43.3133854144, -80.7479927456], [43.3139486902, -80.7461776664], [43.3142303172, -80.7452701143], [43.3142299326, -80.7450974721], [43.3141350967, -80.74496838580001], [43.3140088411, -80.7448825921], [43.3139457133, -80.7448396955], [43.3137879418, -80.7447540343], [43.3133777551, -80.7445399492], [43.3109166255, -80.7432554991], [43.3103171472, -80.7429559151], [43.3102225028, -80.7429131559], [43.3099385697, -80.7427848789], [43.3097181532, -80.7428721238], [43.3096867345, -80.742915414], [43.3089044382, -80.7454218279]],
+                {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#FFD700&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#FFD700&quot;, &quot;fillOpacity&quot;: 0.06, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2.5}
+            ).addTo(map_a3218284202d8632edd47317e309776f);
+        
+    
+            var marker_40befea6191c669c9959efb9b64f874c = L.marker(
+                [43.3112737618, -80.7479583117],
+                {
+}
+            ).addTo(map_a3218284202d8632edd47317e309776f);
+        
+    
+            var icon_50b718075cf98178941b721e35c15b5d = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_8eb7bd1e3aa94345d4104bc9001a2ead = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_89c58fbdaec2de09779195d0204903bf = $(`&lt;div id=&quot;html_89c58fbdaec2de09779195d0204903bf&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Sandy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 42.1% | Silt: 42.8% | Clay: 15.2% | Fast-draining, low nutrient retention. Tests biology in moisture-stressed soils.&lt;/div&gt;`)[0];
+                popup_8eb7bd1e3aa94345d4104bc9001a2ead.setContent(html_89c58fbdaec2de09779195d0204903bf);
+            
+        
+
+        marker_40befea6191c669c9959efb9b64f874c.bindPopup(popup_8eb7bd1e3aa94345d4104bc9001a2ead)
+        ;
+
+        
+    
+    
+            marker_40befea6191c669c9959efb9b64f874c.bindTooltip(
+                `&lt;div&gt;
+                     Sandy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_40befea6191c669c9959efb9b64f874c.setIcon(icon_50b718075cf98178941b721e35c15b5d);
+            
+    
+            var marker_6fc5dc94aee2128f340a78de15c45ac8 = L.marker(
+                [43.3121816958, -80.745235511],
+                {
+}
+            ).addTo(map_a3218284202d8632edd47317e309776f);
+        
+    
+            var icon_7e58cd22e8e199f747d1d78c0cf781fc = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_ab0e9944cdf7bfc538c1c07a33426a55 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_c887da9b97656381c6b3ad43c916aeab = $(`&lt;div id=&quot;html_c887da9b97656381c6b3ad43c916aeab&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Silty / Balanced Loam Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 42.7% | Silt: 40.1% | Clay: 17.3% | Balanced drainage and CEC. Scientific baseline for cross-field comparison.&lt;/div&gt;`)[0];
+                popup_ab0e9944cdf7bfc538c1c07a33426a55.setContent(html_c887da9b97656381c6b3ad43c916aeab);
+            
+        
+
+        marker_6fc5dc94aee2128f340a78de15c45ac8.bindPopup(popup_ab0e9944cdf7bfc538c1c07a33426a55)
+        ;
+
+        
+    
+    
+            marker_6fc5dc94aee2128f340a78de15c45ac8.bindTooltip(
+                `&lt;div&gt;
+                     Silty / Balanced Loam Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_6fc5dc94aee2128f340a78de15c45ac8.setIcon(icon_7e58cd22e8e199f747d1d78c0cf781fc);
+            
+    
+            var marker_ee74ee6a8ad117e36fcac5c10f94e370 = L.marker(
+                [43.3116136422, -80.7448926109],
+                {
+}
+            ).addTo(map_a3218284202d8632edd47317e309776f);
+        
+    
+            var icon_7efbab29feeb0e6390eae0b9a95b385a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_ff29ceb8de4cb333c6ae46002cec8cd1 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_0944f931887d8d06af68912b9f4c910b = $(`&lt;div id=&quot;html_0944f931887d8d06af68912b9f4c910b&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Clay-Heavy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 42.0% | Silt: 39.0% | Clay: 19.0% | High water/nutrient retention. Tests earthworm density and enzyme activity.&lt;/div&gt;`)[0];
+                popup_ff29ceb8de4cb333c6ae46002cec8cd1.setContent(html_0944f931887d8d06af68912b9f4c910b);
+            
+        
+
+        marker_ee74ee6a8ad117e36fcac5c10f94e370.bindPopup(popup_ff29ceb8de4cb333c6ae46002cec8cd1)
+        ;
+
+        
+    
+    
+            marker_ee74ee6a8ad117e36fcac5c10f94e370.bindTooltip(
+                `&lt;div&gt;
+                     Clay-Heavy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_ee74ee6a8ad117e36fcac5c10f94e370.setIcon(icon_7efbab29feeb0e6390eae0b9a95b385a);
+            
+    
+            var marker_470c5f0ef4324c892ff76be758b5d6f6 = L.marker(
+                [43.3082223355764, -80.74143166381091],
+                {
+}
+            ).addTo(map_a3218284202d8632edd47317e309776f);
+        
+    
+            var icon_cd7beddd5cf8411e75955f746b5d8f4d = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;tint&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_5a716393ace23abf2092d1a80323d752 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_33981af5e3d6ab314f6ffc3f27b19c9c = $(`&lt;div id=&quot;html_33981af5e3d6ab314f6ffc3f27b19c9c&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;🧪 Ditch Nitrogen Sampling — 🌾 Control Application Field (Hailey&#x27;s 60)&lt;/b&gt;&lt;br&gt;&lt;i&gt;🧪 Coworker — N Runoff&lt;/i&gt;&lt;br&gt;&lt;br&gt;Verified field ditch with consistent water. Sample after rain &amp;gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.&lt;/div&gt;`)[0];
+                popup_5a716393ace23abf2092d1a80323d752.setContent(html_33981af5e3d6ab314f6ffc3f27b19c9c);
+            
+        
+
+        marker_470c5f0ef4324c892ff76be758b5d6f6.bindPopup(popup_5a716393ace23abf2092d1a80323d752)
+        ;
+
+        
+    
+    
+            marker_470c5f0ef4324c892ff76be758b5d6f6.bindTooltip(
+                `&lt;div&gt;
+                     🧪 Ditch Nitrogen Sampling — 🌾 Control Application Field (Hailey&#x27;s 60)
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_470c5f0ef4324c892ff76be758b5d6f6.setIcon(icon_cd7beddd5cf8411e75955f746b5d8f4d);
+            
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+        <div class="points-section">
+            <h4>Sample Point Summary</h4>
+            <table>
+                <thead><tr><th>Who</th><th>Zone</th><th>Latitude</th><th>Longitude</th><th>Rationale</th></tr></thead>
+                <tbody>
+                
+                <tr>
+                    <td><span class="tag tag-bio">🌱 Mine</span></td>
+                    <td>
+                        <span class="dot dot-sand"></span>
+                        <span class="zone-name">Sandy Zone</span>
+                    </td>
+                    <td><span class="coord">43.31127</span></td>
+                    <td><span class="coord">-80.74796</span></td>
+                    <td><span class="rationale">Sand: 42.1% | Silt: 42.8% | Clay: 15.2% | Fast-draining, low nutrient retention. Tests biology in moisture-stressed soils.</span></td>
+                </tr>
+                
+                <tr>
+                    <td><span class="tag tag-bio">🌱 Mine</span></td>
+                    <td>
+                        <span class="dot dot-loam"></span>
+                        <span class="zone-name">Silty / Balanced Loam Zone</span>
+                    </td>
+                    <td><span class="coord">43.31218</span></td>
+                    <td><span class="coord">-80.74524</span></td>
+                    <td><span class="rationale">Sand: 42.7% | Silt: 40.1% | Clay: 17.3% | Balanced drainage and CEC. Scientific baseline for cross-field comparison.</span></td>
+                </tr>
+                
+                <tr>
+                    <td><span class="tag tag-bio">🌱 Mine</span></td>
+                    <td>
+                        <span class="dot dot-clay"></span>
+                        <span class="zone-name">Clay-Heavy Zone</span>
+                    </td>
+                    <td><span class="coord">43.31161</span></td>
+                    <td><span class="coord">-80.74489</span></td>
+                    <td><span class="rationale">Sand: 42.0% | Silt: 39.0% | Clay: 19.0% | High water/nutrient retention. Tests earthworm density and enzyme activity.</span></td>
+                </tr>
+                
+                <tr>
+                    <td><span class="tag tag-water">🧪 Coworker</span></td>
+                    <td>
+                        <span class="dot dot-ditch"></span>
+                        <span class="zone-name">🧪 Ditch Nitrogen Sampling — 🌾 Control Application Field (Hailey's 60)</span>
+                    </td>
+                    <td><span class="coord">43.30822</span></td>
+                    <td><span class="coord">-80.74143</span></td>
+                    <td><span class="rationale">Verified field ditch with consistent water. Sample after rain &gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.</span></td>
+                </tr>
+                
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CANDIDATE FIELDS -->
+    <div class="section-label">Candidate Control Fields</div>
+    <div class="candidates-header">
+        <h2>🗺 Candidate Fields — Pick the One in Corn</h2>
+        <p>Ranked by terrain match to Tim60. Each shows field boundary (yellow), texture zones, and verified ditch point (red).</p>
+    </div>
+    <div class="candidates-body">
+        
+        <div class="candidate-item">
+            <div class="candidate-item-header">
+                <h3>🌾 Candidate #2 — Willard's South 30</h3>
+                <span class="rank-badge">Terrain Match Rank #2</span>
+                <span class="lidar-chip">🛰 GPS-verified ditch</span>
+            </div>
+            <div class="cand-map-wrap"><div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_0d1c88bd58f243c8b6970a3ff488f5e8 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_0d1c88bd58f243c8b6970a3ff488f5e8&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_0d1c88bd58f243c8b6970a3ff488f5e8 = L.map(
+                &quot;map_0d1c88bd58f243c8b6970a3ff488f5e8&quot;,
+                {
+                    center: [43.309057725025, -80.737823035475],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 16,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_3fab5697acde1afb3b6605049bc72aa0 = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 18,
+  &quot;maxNativeZoom&quot;: 18,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;Esri&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_3fab5697acde1afb3b6605049bc72aa0.addTo(map_0d1c88bd58f243c8b6970a3ff488f5e8);
+        
+    
+            var polygon_a7810eec342fba68a6090c5de5aacc0e = L.polygon(
+                [[43.309511232, -80.7350614681], [43.3092595055, -80.7352351912], [43.30907101, -80.7354949532], [43.3090396938, -80.7355814035], [43.3088519943, -80.7361864172], [43.3078510069, -80.7394706356], [43.3077261221, -80.7399890452], [43.3077901339, -80.7404203363], [43.3079485937, -80.7408080706], [43.3083602515, -80.7416694574], [43.3084865096, -80.7417552365], [43.3090860886, -80.7420979566], [43.3093068937, -80.742183338], [43.3094011491, -80.742053467], [43.3095263357, -80.7416645189], [43.3099018874, -80.7404976654], [43.3102773288, -80.7392876397], [43.3106527573, -80.7380775992], [43.3110281729, -80.7368675439], [43.311340943, -80.7358303808], [43.3114973245, -80.7353117953], [43.3115285406, -80.7351821827], [43.3114652093, -80.7350529807], [43.3095742635, -80.7350611943], [43.309511232, -80.7350614681]],
+                {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#FFD700&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#FFD700&quot;, &quot;fillOpacity&quot;: 0.06, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2.5}
+            ).addTo(map_0d1c88bd58f243c8b6970a3ff488f5e8);
+        
+    
+            var marker_78056cb551d2c0a1bbb22457e999824d = L.marker(
+                [43.3093861677, -80.7354935866],
+                {
+}
+            ).addTo(map_0d1c88bd58f243c8b6970a3ff488f5e8);
+        
+    
+            var icon_9dcc4ee98dbfdf59a3fbd17daf48fdfc = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_0ec53ab55f2fdc43db0394fd99a906ec = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_87841e7eb5d58e4246954278edae8e91 = $(`&lt;div id=&quot;html_87841e7eb5d58e4246954278edae8e91&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Sandy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 54.7% | Silt: 32.0% | Clay: 13.4% | Fast-draining, low nutrient retention. Tests biology in moisture-stressed soils.&lt;/div&gt;`)[0];
+                popup_0ec53ab55f2fdc43db0394fd99a906ec.setContent(html_87841e7eb5d58e4246954278edae8e91);
+            
+        
+
+        marker_78056cb551d2c0a1bbb22457e999824d.bindPopup(popup_0ec53ab55f2fdc43db0394fd99a906ec)
+        ;
+
+        
+    
+    
+            marker_78056cb551d2c0a1bbb22457e999824d.bindTooltip(
+                `&lt;div&gt;
+                     Sandy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_78056cb551d2c0a1bbb22457e999824d.setIcon(icon_9dcc4ee98dbfdf59a3fbd17daf48fdfc);
+            
+    
+            var marker_b22bf5a9d5688144dcc541e78769e938 = L.marker(
+                [43.30885279, -80.736531671],
+                {
+}
+            ).addTo(map_0d1c88bd58f243c8b6970a3ff488f5e8);
+        
+    
+            var icon_e75aa1dce51465a0b42c7680e21c291a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_b88f3d635520d674829d1816f0208987 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_fac98891f466704043b333a4a010d3d1 = $(`&lt;div id=&quot;html_fac98891f466704043b333a4a010d3d1&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Silty / Balanced Loam Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 49.9% | Silt: 34.4% | Clay: 15.7% | Balanced drainage and CEC. Scientific baseline for cross-field comparison.&lt;/div&gt;`)[0];
+                popup_b88f3d635520d674829d1816f0208987.setContent(html_fac98891f466704043b333a4a010d3d1);
+            
+        
+
+        marker_b22bf5a9d5688144dcc541e78769e938.bindPopup(popup_b88f3d635520d674829d1816f0208987)
+        ;
+
+        
+    
+    
+            marker_b22bf5a9d5688144dcc541e78769e938.bindTooltip(
+                `&lt;div&gt;
+                     Silty / Balanced Loam Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_b22bf5a9d5688144dcc541e78769e938.setIcon(icon_e75aa1dce51465a0b42c7680e21c291a);
+            
+    
+            var marker_ae2a1f5e9aab2e86d76839b5ec4b6de5 = L.marker(
+                [43.3097697224, -80.7378224443],
+                {
+}
+            ).addTo(map_0d1c88bd58f243c8b6970a3ff488f5e8);
+        
+    
+            var icon_b52c53371629a9752b37a48e3b5e4677 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_e7d4c742245ec73e1770e4a5cbe3ac0a = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_1c9f8893df7b19aed41cb5009252b67b = $(`&lt;div id=&quot;html_1c9f8893df7b19aed41cb5009252b67b&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Clay-Heavy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 46.1% | Silt: 36.3% | Clay: 17.6% | High water/nutrient retention. Tests earthworm density and enzyme activity.&lt;/div&gt;`)[0];
+                popup_e7d4c742245ec73e1770e4a5cbe3ac0a.setContent(html_1c9f8893df7b19aed41cb5009252b67b);
+            
+        
+
+        marker_ae2a1f5e9aab2e86d76839b5ec4b6de5.bindPopup(popup_e7d4c742245ec73e1770e4a5cbe3ac0a)
+        ;
+
+        
+    
+    
+            marker_ae2a1f5e9aab2e86d76839b5ec4b6de5.bindTooltip(
+                `&lt;div&gt;
+                     Clay-Heavy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_ae2a1f5e9aab2e86d76839b5ec4b6de5.setIcon(icon_b52c53371629a9752b37a48e3b5e4677);
+            
+    
+            var marker_0c8f6f5418153d6f35424f1bf1a3010e = L.marker(
+                [43.30822222, -80.74144444],
+                {
+}
+            ).addTo(map_0d1c88bd58f243c8b6970a3ff488f5e8);
+        
+    
+            var icon_1061c1e99a38d6f830bc272a97f6e5f8 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;tint&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_11e4babe6416e7ba2477b041b1b8cb35 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_a4d45fc63271cb350c5d000b9bd1fd0d = $(`&lt;div id=&quot;html_a4d45fc63271cb350c5d000b9bd1fd0d&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;🧪 Ditch Nitrogen Sampling — 🌾 Candidate #2 — Willard&#x27;s South 30&lt;/b&gt;&lt;br&gt;&lt;i&gt;🧪 Coworker — N Runoff&lt;/i&gt;&lt;br&gt;&lt;br&gt;Verified field ditch with consistent water. Sample after rain &amp;gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.&lt;/div&gt;`)[0];
+                popup_11e4babe6416e7ba2477b041b1b8cb35.setContent(html_a4d45fc63271cb350c5d000b9bd1fd0d);
+            
+        
+
+        marker_0c8f6f5418153d6f35424f1bf1a3010e.bindPopup(popup_11e4babe6416e7ba2477b041b1b8cb35)
+        ;
+
+        
+    
+    
+            marker_0c8f6f5418153d6f35424f1bf1a3010e.bindTooltip(
+                `&lt;div&gt;
+                     🧪 Ditch Nitrogen Sampling — 🌾 Candidate #2 — Willard&#x27;s South 30
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_0c8f6f5418153d6f35424f1bf1a3010e.setIcon(icon_1061c1e99a38d6f830bc272a97f6e5f8);
+            
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+            <div class="points-section">
+                <h4>Sample Points</h4>
+                <table>
+                    <thead><tr><th>Who</th><th>Zone</th><th>Lat</th><th>Lon</th><th>Details</th></tr></thead>
+                    <tbody>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-sand"></span>
+                            <span class="zone-name">Sandy Zone</span>
+                        </td>
+                        <td><span class="coord">43.3094</span></td>
+                        <td><span class="coord">-80.7355</span></td>
+                        <td><span class="rationale">Sand: 54.7% | Silt: 32.0% | Clay: 13.4% | Fast-draining, low nutrient retention. Tests biology in moisture-stressed soils.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-loam"></span>
+                            <span class="zone-name">Silty / Balanced Loam Zone</span>
+                        </td>
+                        <td><span class="coord">43.3089</span></td>
+                        <td><span class="coord">-80.7365</span></td>
+                        <td><span class="rationale">Sand: 49.9% | Silt: 34.4% | Clay: 15.7% | Balanced drainage and CEC. Scientific baseline for cross-field comparison.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-clay"></span>
+                            <span class="zone-name">Clay-Heavy Zone</span>
+                        </td>
+                        <td><span class="coord">43.3098</span></td>
+                        <td><span class="coord">-80.7378</span></td>
+                        <td><span class="rationale">Sand: 46.1% | Silt: 36.3% | Clay: 17.6% | High water/nutrient retention. Tests earthworm density and enzyme activity.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-water">🧪</span></td>
+                        <td>
+                            <span class="dot dot-ditch"></span>
+                            <span class="zone-name">🧪 Ditch Nitrogen Sampling — 🌾 Candidate #2 — Willard's South 30</span>
+                        </td>
+                        <td><span class="coord">43.3082</span></td>
+                        <td><span class="coord">-80.7414</span></td>
+                        <td><span class="rationale">Verified field ditch with consistent water. Sample after rain &gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.</span></td>
+                    </tr>
+                    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="candidate-item">
+            <div class="candidate-item-header">
+                <h3>🌾 Candidate #4 — Dave's SW</h3>
+                <span class="rank-badge">Terrain Match Rank #4</span>
+                <span class="lidar-chip">🛰 GPS-verified ditch</span>
+            </div>
+            <div class="cand-map-wrap"><div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_016c9b8eaf5617ed47a0e5a6c3b4e3f5 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_016c9b8eaf5617ed47a0e5a6c3b4e3f5&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_016c9b8eaf5617ed47a0e5a6c3b4e3f5 = L.map(
+                &quot;map_016c9b8eaf5617ed47a0e5a6c3b4e3f5&quot;,
+                {
+                    center: [43.29891927651479, -80.75357287487742],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 16,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d5c2efdffd29ab58024bedcfe84a00c0 = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 18,
+  &quot;maxNativeZoom&quot;: 18,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;Esri&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_d5c2efdffd29ab58024bedcfe84a00c0.addTo(map_016c9b8eaf5617ed47a0e5a6c3b4e3f5);
+        
+    
+            var polygon_e03298c3377bad2450cd2e752f347f6d = L.polygon(
+                [[43.3005752308, -80.7557697419], [43.3007638651, -80.7555532297], [43.3012336438, -80.7541704913], [43.3017033124, -80.7527445799], [43.3013542073, -80.7516240466], [43.301322504, -80.751537872], [43.3012908006, -80.7514516975], [43.3011013303, -80.7512798627], [43.3010065951, -80.7511939457], [43.2983866332, -80.7493060397], [43.2983238851, -80.7494357466], [43.2972595751, -80.7527625859], [43.2972283389, -80.7528921592], [43.2971975682, -80.753237475], [43.2973247476, -80.7537547487], [43.2973882436, -80.7539702377], [43.2974199451, -80.754056408], [43.2977040517, -80.7542710093], [43.3002913115, -80.7556414251], [43.3005752308, -80.7557697419]],
+                {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#FFD700&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#FFD700&quot;, &quot;fillOpacity&quot;: 0.06, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2.5}
+            ).addTo(map_016c9b8eaf5617ed47a0e5a6c3b4e3f5);
+        
+    
+            var marker_775c4fd95d5c0ef33baa839d4307507d = L.marker(
+                [43.3008859482, -80.7536972255],
+                {
+}
+            ).addTo(map_016c9b8eaf5617ed47a0e5a6c3b4e3f5);
+        
+    
+            var icon_9ebb6cc4704dbc9d74cae85342ef97c6 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_1fb4723e000304e059ecbea912b40f7e = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_3377007eb06d0b5324b04e5224b1d24d = $(`&lt;div id=&quot;html_3377007eb06d0b5324b04e5224b1d24d&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Sandy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Texture column not found — position-estimated.&lt;/div&gt;`)[0];
+                popup_1fb4723e000304e059ecbea912b40f7e.setContent(html_3377007eb06d0b5324b04e5224b1d24d);
+            
+        
+
+        marker_775c4fd95d5c0ef33baa839d4307507d.bindPopup(popup_1fb4723e000304e059ecbea912b40f7e)
+        ;
+
+        
+    
+    
+            marker_775c4fd95d5c0ef33baa839d4307507d.bindTooltip(
+                `&lt;div&gt;
+                     Sandy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_775c4fd95d5c0ef33baa839d4307507d.setIcon(icon_9ebb6cc4704dbc9d74cae85342ef97c6);
+            
+    
+            var marker_c878ca2ab47e1ccb72fc4489d053cb42 = L.marker(
+                [43.2994026545, -80.7527539026],
+                {
+}
+            ).addTo(map_016c9b8eaf5617ed47a0e5a6c3b4e3f5);
+        
+    
+            var icon_6ea68313c91048243f7970d1f93a959a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_8c7fe23245f595f1eaffea7f07fb6ed5 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_b6ef5f3c10d780979ae5f557b729da64 = $(`&lt;div id=&quot;html_b6ef5f3c10d780979ae5f557b729da64&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Silty / Balanced Loam Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Texture column not found — position-estimated.&lt;/div&gt;`)[0];
+                popup_8c7fe23245f595f1eaffea7f07fb6ed5.setContent(html_b6ef5f3c10d780979ae5f557b729da64);
+            
+        
+
+        marker_c878ca2ab47e1ccb72fc4489d053cb42.bindPopup(popup_8c7fe23245f595f1eaffea7f07fb6ed5)
+        ;
+
+        
+    
+    
+            marker_c878ca2ab47e1ccb72fc4489d053cb42.bindTooltip(
+                `&lt;div&gt;
+                     Silty / Balanced Loam Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_c878ca2ab47e1ccb72fc4489d053cb42.setIcon(icon_6ea68313c91048243f7970d1f93a959a);
+            
+    
+            var marker_1e16f0088b8924465b642be418ab51c7 = L.marker(
+                [43.2979549723, -80.7537090561],
+                {
+}
+            ).addTo(map_016c9b8eaf5617ed47a0e5a6c3b4e3f5);
+        
+    
+            var icon_737aba0a70ab10e98668d0552f676a52 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_f25ea81e163a2bd27a39867cfe472946 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_ce48d69ee4239ed2f2001fc92d7dbd60 = $(`&lt;div id=&quot;html_ce48d69ee4239ed2f2001fc92d7dbd60&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Clay-Heavy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Texture column not found — position-estimated.&lt;/div&gt;`)[0];
+                popup_f25ea81e163a2bd27a39867cfe472946.setContent(html_ce48d69ee4239ed2f2001fc92d7dbd60);
+            
+        
+
+        marker_1e16f0088b8924465b642be418ab51c7.bindPopup(popup_f25ea81e163a2bd27a39867cfe472946)
+        ;
+
+        
+    
+    
+            marker_1e16f0088b8924465b642be418ab51c7.bindTooltip(
+                `&lt;div&gt;
+                     Clay-Heavy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_1e16f0088b8924465b642be418ab51c7.setIcon(icon_737aba0a70ab10e98668d0552f676a52);
+            
+    
+            var marker_db8ca1c7451e5dd8f8f4be57826d045d = L.marker(
+                [43.297433531059156, -80.75413131530969],
+                {
+}
+            ).addTo(map_016c9b8eaf5617ed47a0e5a6c3b4e3f5);
+        
+    
+            var icon_91713385ff734c76452c4aa321e3488e = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;tint&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_7bede7ad8517962738fd0c4af7370c17 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_3021f62a77982173dbbf48d0b23ce6a7 = $(`&lt;div id=&quot;html_3021f62a77982173dbbf48d0b23ce6a7&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;🧪 Ditch Nitrogen Sampling — 🌾 Candidate #4 — Dave&#x27;s SW&lt;/b&gt;&lt;br&gt;&lt;i&gt;🧪 Coworker — N Runoff&lt;/i&gt;&lt;br&gt;&lt;br&gt;Verified field ditch with consistent water. Sample after rain &amp;gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.&lt;/div&gt;`)[0];
+                popup_7bede7ad8517962738fd0c4af7370c17.setContent(html_3021f62a77982173dbbf48d0b23ce6a7);
+            
+        
+
+        marker_db8ca1c7451e5dd8f8f4be57826d045d.bindPopup(popup_7bede7ad8517962738fd0c4af7370c17)
+        ;
+
+        
+    
+    
+            marker_db8ca1c7451e5dd8f8f4be57826d045d.bindTooltip(
+                `&lt;div&gt;
+                     🧪 Ditch Nitrogen Sampling — 🌾 Candidate #4 — Dave&#x27;s SW
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_db8ca1c7451e5dd8f8f4be57826d045d.setIcon(icon_91713385ff734c76452c4aa321e3488e);
+            
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+            <div class="points-section">
+                <h4>Sample Points</h4>
+                <table>
+                    <thead><tr><th>Who</th><th>Zone</th><th>Lat</th><th>Lon</th><th>Details</th></tr></thead>
+                    <tbody>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-sand"></span>
+                            <span class="zone-name">Sandy Zone</span>
+                        </td>
+                        <td><span class="coord">43.3009</span></td>
+                        <td><span class="coord">-80.7537</span></td>
+                        <td><span class="rationale">Texture column not found — position-estimated.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-loam"></span>
+                            <span class="zone-name">Silty / Balanced Loam Zone</span>
+                        </td>
+                        <td><span class="coord">43.2994</span></td>
+                        <td><span class="coord">-80.7528</span></td>
+                        <td><span class="rationale">Texture column not found — position-estimated.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-clay"></span>
+                            <span class="zone-name">Clay-Heavy Zone</span>
+                        </td>
+                        <td><span class="coord">43.2980</span></td>
+                        <td><span class="coord">-80.7537</span></td>
+                        <td><span class="rationale">Texture column not found — position-estimated.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-water">🧪</span></td>
+                        <td>
+                            <span class="dot dot-ditch"></span>
+                            <span class="zone-name">🧪 Ditch Nitrogen Sampling — 🌾 Candidate #4 — Dave's SW</span>
+                        </td>
+                        <td><span class="coord">43.2974</span></td>
+                        <td><span class="coord">-80.7541</span></td>
+                        <td><span class="rationale">Verified field ditch with consistent water. Sample after rain &gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.</span></td>
+                    </tr>
+                    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="candidate-item">
+            <div class="candidate-item-header">
+                <h3>🌾 Candidate #5 — Pete's 32</h3>
+                <span class="rank-badge">Terrain Match Rank #5</span>
+                <span class="lidar-chip">🛰 GPS-verified ditch</span>
+            </div>
+            <div class="cand-map-wrap"><div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_fb6d09623a10bce6b359ceea409914c6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_fb6d09623a10bce6b359ceea409914c6&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_fb6d09623a10bce6b359ceea409914c6 = L.map(
+                &quot;map_fb6d09623a10bce6b359ceea409914c6&quot;,
+                {
+                    center: [43.30634191215, -80.74248648907499],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 16,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4183e23fe3e4ee1b9f8b07d55ffa6343 = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 18,
+  &quot;maxNativeZoom&quot;: 18,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;Esri&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_4183e23fe3e4ee1b9f8b07d55ffa6343.addTo(map_fb6d09623a10bce6b359ceea409914c6);
+        
+    
+            var polygon_a47a78ecb8840eeb6ca9fd0b318c049c = L.polygon(
+                [[43.3087461864, -80.7451203888], [43.3089037654, -80.7451197304], [43.3093105784, -80.7438233063], [43.3095608653, -80.7430022598], [43.3095604773, -80.7428296309], [43.3095602832, -80.7427433164], [43.3093707029, -80.7425283284], [43.3092128325, -80.7423995225], [43.308771028, -80.7421424458], [43.3065622897, -80.7409865829], [43.3035962756, -80.7394456519], [43.3021132603, -80.7386752423], [43.3020504258, -80.7387618161], [43.301862414, -80.7392372953], [43.3017061124, -80.7397989405], [43.3016436694, -80.7400581191], [43.3017388049, -80.7403166265], [43.3029396303, -80.7417355633], [43.3030975016, -80.7418643542], [43.3043601759, -80.7427652451], [43.3046126905, -80.742936797], [43.3048967206, -80.7431082176], [43.3053385232, -80.7433652851], [43.3083360963, -80.7449494752], [43.3087461864, -80.7451203888]],
+                {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#FFD700&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#FFD700&quot;, &quot;fillOpacity&quot;: 0.06, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2.5}
+            ).addTo(map_fb6d09623a10bce6b359ceea409914c6);
+        
+    
+            var marker_5581cdaf5534df23be2f6cb7cd15988c = L.marker(
+                [43.3081451702, -80.7441302972],
+                {
+}
+            ).addTo(map_fb6d09623a10bce6b359ceea409914c6);
+        
+    
+            var icon_b02ad29692da9e9fceab749673b0024d = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;orange&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_033817d9b87a106d26c53cf225e1de12 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_0fb66818260f7958025691ebaaac52f8 = $(`&lt;div id=&quot;html_0fb66818260f7958025691ebaaac52f8&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Sandy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 49.1% | Silt: 34.5% | Clay: 16.4% | Fast-draining, low nutrient retention. Tests biology in moisture-stressed soils.&lt;/div&gt;`)[0];
+                popup_033817d9b87a106d26c53cf225e1de12.setContent(html_0fb66818260f7958025691ebaaac52f8);
+            
+        
+
+        marker_5581cdaf5534df23be2f6cb7cd15988c.bindPopup(popup_033817d9b87a106d26c53cf225e1de12)
+        ;
+
+        
+    
+    
+            marker_5581cdaf5534df23be2f6cb7cd15988c.bindTooltip(
+                `&lt;div&gt;
+                     Sandy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_5581cdaf5534df23be2f6cb7cd15988c.setIcon(icon_b02ad29692da9e9fceab749673b0024d);
+            
+    
+            var marker_f2075604c265fbb60e8838dadccd8054 = L.marker(
+                [43.3067201618, -80.7411153795],
+                {
+}
+            ).addTo(map_fb6d09623a10bce6b359ceea409914c6);
+        
+    
+            var icon_6e97aec7f00839c8956a67e963cc1dc0 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_70dd06b2a73b7fc4dadccd99714d65c5 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_5cf04198f79ed3d50277b7449292f808 = $(`&lt;div id=&quot;html_5cf04198f79ed3d50277b7449292f808&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Silty / Balanced Loam Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 46.6% | Silt: 36.1% | Clay: 17.3% | Balanced drainage and CEC. Scientific baseline for cross-field comparison.&lt;/div&gt;`)[0];
+                popup_70dd06b2a73b7fc4dadccd99714d65c5.setContent(html_5cf04198f79ed3d50277b7449292f808);
+            
+        
+
+        marker_f2075604c265fbb60e8838dadccd8054.bindPopup(popup_70dd06b2a73b7fc4dadccd99714d65c5)
+        ;
+
+        
+    
+    
+            marker_f2075604c265fbb60e8838dadccd8054.bindTooltip(
+                `&lt;div&gt;
+                     Silty / Balanced Loam Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_f2075604c265fbb60e8838dadccd8054.setIcon(icon_6e97aec7f00839c8956a67e963cc1dc0);
+            
+    
+            var marker_ed2cc2d8e8a274525e23a88a16d953e3 = L.marker(
+                [43.3078912066, -80.7433113896],
+                {
+}
+            ).addTo(map_fb6d09623a10bce6b359ceea409914c6);
+        
+    
+            var icon_6256426050f0883defe6fd39bb3a14af = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;leaf&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_95886603feea569945970815d3029043 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_f664abd8f601175e6eaea7ba0d81bc3a = $(`&lt;div id=&quot;html_f664abd8f601175e6eaea7ba0d81bc3a&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;Clay-Heavy Zone&lt;/b&gt;&lt;br&gt;&lt;i&gt;🌱 Mine — Soil Bio&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sand: 44.5% | Silt: 37.4% | Clay: 18.1% | High water/nutrient retention. Tests earthworm density and enzyme activity.&lt;/div&gt;`)[0];
+                popup_95886603feea569945970815d3029043.setContent(html_f664abd8f601175e6eaea7ba0d81bc3a);
+            
+        
+
+        marker_ed2cc2d8e8a274525e23a88a16d953e3.bindPopup(popup_95886603feea569945970815d3029043)
+        ;
+
+        
+    
+    
+            marker_ed2cc2d8e8a274525e23a88a16d953e3.bindTooltip(
+                `&lt;div&gt;
+                     Clay-Heavy Zone
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_ed2cc2d8e8a274525e23a88a16d953e3.setIcon(icon_6256426050f0883defe6fd39bb3a14af);
+            
+    
+            var marker_a8fa0a4497721dc3d38086c11615e567 = L.marker(
+                [43.30261111, -80.74138889],
+                {
+}
+            ).addTo(map_fb6d09623a10bce6b359ceea409914c6);
+        
+    
+            var icon_eb7222fd5c05c48bb289b20ae89ca29b = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;tint&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_7f79755894356648e72444d3323cbcaa = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_b5d49f16efd6efeea86f3e229ea7081a = $(`&lt;div id=&quot;html_b5d49f16efd6efeea86f3e229ea7081a&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;&lt;b&gt;🧪 Ditch Nitrogen Sampling — 🌾 Candidate #5 — Pete&#x27;s 32&lt;/b&gt;&lt;br&gt;&lt;i&gt;🧪 Coworker — N Runoff&lt;/i&gt;&lt;br&gt;&lt;br&gt;Verified field ditch with consistent water. Sample after rain &amp;gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.&lt;/div&gt;`)[0];
+                popup_7f79755894356648e72444d3323cbcaa.setContent(html_b5d49f16efd6efeea86f3e229ea7081a);
+            
+        
+
+        marker_a8fa0a4497721dc3d38086c11615e567.bindPopup(popup_7f79755894356648e72444d3323cbcaa)
+        ;
+
+        
+    
+    
+            marker_a8fa0a4497721dc3d38086c11615e567.bindTooltip(
+                `&lt;div&gt;
+                     🧪 Ditch Nitrogen Sampling — 🌾 Candidate #5 — Pete&#x27;s 32
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_a8fa0a4497721dc3d38086c11615e567.setIcon(icon_eb7222fd5c05c48bb289b20ae89ca29b);
+            
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div>
+            <div class="points-section">
+                <h4>Sample Points</h4>
+                <table>
+                    <thead><tr><th>Who</th><th>Zone</th><th>Lat</th><th>Lon</th><th>Details</th></tr></thead>
+                    <tbody>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-sand"></span>
+                            <span class="zone-name">Sandy Zone</span>
+                        </td>
+                        <td><span class="coord">43.3081</span></td>
+                        <td><span class="coord">-80.7441</span></td>
+                        <td><span class="rationale">Sand: 49.1% | Silt: 34.5% | Clay: 16.4% | Fast-draining, low nutrient retention. Tests biology in moisture-stressed soils.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-loam"></span>
+                            <span class="zone-name">Silty / Balanced Loam Zone</span>
+                        </td>
+                        <td><span class="coord">43.3067</span></td>
+                        <td><span class="coord">-80.7411</span></td>
+                        <td><span class="rationale">Sand: 46.6% | Silt: 36.1% | Clay: 17.3% | Balanced drainage and CEC. Scientific baseline for cross-field comparison.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-bio">🌱</span></td>
+                        <td>
+                            <span class="dot dot-clay"></span>
+                            <span class="zone-name">Clay-Heavy Zone</span>
+                        </td>
+                        <td><span class="coord">43.3079</span></td>
+                        <td><span class="coord">-80.7433</span></td>
+                        <td><span class="rationale">Sand: 44.5% | Silt: 37.4% | Clay: 18.1% | High water/nutrient retention. Tests earthworm density and enzyme activity.</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="tag tag-water">🧪</span></td>
+                        <td>
+                            <span class="dot dot-ditch"></span>
+                            <span class="zone-name">🧪 Ditch Nitrogen Sampling — 🌾 Candidate #5 — Pete's 32</span>
+                        </td>
+                        <td><span class="coord">43.3026</span></td>
+                        <td><span class="coord">-80.7414</span></td>
+                        <td><span class="rationale">Verified field ditch with consistent water. Sample after rain &gt;15mm and during dry baseline for NO₃⁻ and NH₄⁺.</span></td>
+                    </tr>
+                    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- RANKINGS -->
+    
+    <div class="section-label">Terrain Match Rankings</div>
+    <div class="rankings-card">
+        <div class="rankings-head">
+            <h2>All Control Fields — Ranked by Match to Tim60</h2>
+            <p>Lower score = closer terrain match = more scientifically valid comparison &nbsp;·&nbsp;
+            Tim60: Slope 0.51° · Ditch Flow 1702 px</p>
+        </div>
+        <table class="rankings-table">
+            <thead><tr><th>Rank</th><th>Control Field</th><th>Slope</th><th>Ditch Flow</th><th>Slope Δ</th><th>Flow Δ</th><th>Score</th></tr></thead>
+            <tbody>
+            
+            <tr class="top">
+                <td><span class="rank-num">🥇</span></td>
+                <td>Benderbrook_Farms_Haileys_60_Main_NutrientTexture (1).csv</td>
+                <td>0.63°</td>
+                <td>2130 px</td>
+                <td>0.12°</td>
+                <td>428 px</td>
+                <td><span class="score-chip best">0.546</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">🥈</span></td>
+                <td>Benderbrook_Farms_Willards_South_30_NutrientTexture (1).csv</td>
+                <td>0.58°</td>
+                <td>2210 px</td>
+                <td>0.06°</td>
+                <td>508 px</td>
+                <td><span class="score-chip ">0.573</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">🥉</span></td>
+                <td>Benderbrook_Farms_Willards_South_30_NutrientTexture.csv</td>
+                <td>0.58°</td>
+                <td>2210 px</td>
+                <td>0.06°</td>
+                <td>508 px</td>
+                <td><span class="score-chip ">0.573</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#4</span></td>
+                <td>Benderbrook_Farms_Daves_SW_NutrientTexture.csv</td>
+                <td>0.76°</td>
+                <td>2057 px</td>
+                <td>0.25°</td>
+                <td>355 px</td>
+                <td><span class="score-chip ">0.603</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#5</span></td>
+                <td>Benderbrook_Farms_Petes_32_NutrientTexture.csv</td>
+                <td>0.8°</td>
+                <td>1210 px</td>
+                <td>0.29°</td>
+                <td>492 px</td>
+                <td><span class="score-chip ">0.786</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#6</span></td>
+                <td>Benderbrook_Farms_Dairy_North_Of_Lane_NutrientTexture.csv</td>
+                <td>0.82°</td>
+                <td>2318 px</td>
+                <td>0.31°</td>
+                <td>616 px</td>
+                <td><span class="score-chip ">0.928</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#7</span></td>
+                <td>Benderbrook_Farms_Dons_All_NutrientTexture.csv</td>
+                <td>0.97°</td>
+                <td>2248 px</td>
+                <td>0.46°</td>
+                <td>546 px</td>
+                <td><span class="score-chip ">1.003</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#8</span></td>
+                <td>Benderbrook_Farms_John_Kropf_West_30_NutrientTexture.csv</td>
+                <td>1.34°</td>
+                <td>1498 px</td>
+                <td>0.83°</td>
+                <td>204 px</td>
+                <td><span class="score-chip ">1.037</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#9</span></td>
+                <td>Benderbrook_Farms_John_Kropf_East___60_NutrientTexture.csv</td>
+                <td>1.23°</td>
+                <td>2031 px</td>
+                <td>0.72°</td>
+                <td>329 px</td>
+                <td><span class="score-chip ">1.051</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#10</span></td>
+                <td>Benderbrook_Farms_Dons_All_NutrientTexture (1).csv</td>
+                <td>0.97°</td>
+                <td>2335 px</td>
+                <td>0.46°</td>
+                <td>633 px</td>
+                <td><span class="score-chip ">1.09</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#11</span></td>
+                <td>Benderbrook_Farms_Dairy_North_Of_Lane_NutrientTexture (1).csv</td>
+                <td>0.82°</td>
+                <td>2620 px</td>
+                <td>0.31°</td>
+                <td>918 px</td>
+                <td><span class="score-chip ">1.231</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#12</span></td>
+                <td>Benderbrook_Farms_Larry_Kropf_Main_NutrientTexture (1).csv</td>
+                <td>0.76°</td>
+                <td>3936 px</td>
+                <td>0.25°</td>
+                <td>2234 px</td>
+                <td><span class="score-chip ">2.487</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#13</span></td>
+                <td>Benderbrook_Farms_Larry_Kropf_Main_NutrientTexture.csv</td>
+                <td>0.76°</td>
+                <td>3936 px</td>
+                <td>0.25°</td>
+                <td>2234 px</td>
+                <td><span class="score-chip ">2.487</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#14</span></td>
+                <td>Benderbrook_Farms_Haileys_60_Main_NutrientTexture.csv</td>
+                <td>0.63°</td>
+                <td>4292 px</td>
+                <td>0.12°</td>
+                <td>2590 px</td>
+                <td><span class="score-chip ">2.709</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#15</span></td>
+                <td>Benderbrook_Farms_Oak_Manor_Main_NutrientTexture (1).csv</td>
+                <td>1.03°</td>
+                <td>5698 px</td>
+                <td>0.52°</td>
+                <td>3996 px</td>
+                <td><span class="score-chip ">4.516</span></td>
+            </tr>
+            
+            <tr >
+                <td><span class="rank-num">#16</span></td>
+                <td>Benderbrook_Farms_Oak_Manor_Main_NutrientTexture.csv</td>
+                <td>1.03°</td>
+                <td>5698 px</td>
+                <td>0.52°</td>
+                <td>3996 px</td>
+                <td><span class="score-chip ">4.516</span></td>
+            </tr>
+            
+            </tbody>
+        </table>
+    </div>
+    
+
+    <!-- METHODS -->
+    <div class="section-label">Trial Methods</div>
+    <div class="methods-card">
+        <div class="methods-head">
+            <h2>Quick Reference — What to Do at Each Point</h2>
+        </div>
+        <div class="methods-body">
+            <div class="method-col">
+                <h3>🌱 Soil Biology Trials <small style="font-weight:300;font-size:0.85rem;font-family:'DM Sans',sans-serif;opacity:0.7">3 zones × 2 fields</small></h3>
+                <div class="method-item"><span class="method-icon">🧫</span><span class="method-text"><strong>Solvita CO₂ Burst</strong> — 0–15cm core, air-dried 24h, tested at V6 / VT / R3</span></div>
+                <div class="method-item"><span class="method-icon">🧬</span><span class="method-text"><strong>16S rRNA Sequencing</strong> — same core split, submitted to Norgen Biotek (Thorold, ON)</span></div>
+                <div class="method-item"><span class="method-icon">🪱</span><span class="method-text"><strong>Earthworm Mustard Extraction</strong> — 0.25m² quadrat, 5g mustard / 1L water, 10 min count</span></div>
+                <div class="method-item"><span class="method-icon">🛩</span><span class="method-text"><strong>NDTI / Residue Index</strong> — multispectral drone flight over full field at each timing</span></div>
+            </div>
+            <div class="method-col">
+                <h3>🧪 Nitrogen Runoff Trials <small style="font-weight:300;font-size:0.85rem;font-family:'DM Sans',sans-serif;opacity:0.7">ditch · 2–5 fields</small></h3>
+                <div class="method-item"><span class="method-icon">🌧</span><span class="method-text"><strong>Timing</strong> — Immediately after rain events &gt;15mm AND during dry baseline periods</span></div>
+                <div class="method-item"><span class="method-icon">⚗️</span><span class="method-text"><strong>Analytes</strong> — Nitrate-N (NO₃⁻), Ammonium-N (NH₄⁺), Electrical Conductivity</span></div>
+                <div class="method-item"><span class="method-icon">🔬</span><span class="method-text"><strong>Equipment</strong> — Field colorimeter or submit to A&amp;L Laboratories</span></div>
+                <div class="method-item"><span class="method-icon">📋</span><span class="method-text"><strong>Log</strong> — GPS coords, timestamp, rainfall depth, days since fertilizer application</span></div>
+                <div class="method-item"><span class="method-icon">🎯</span><span class="method-text"><strong>Goal</strong> — Compare NO₃⁻ concentration in robot vs. control field ditch water</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-line"></div>
+        Agronomy Student Proposal &nbsp;·&nbsp; Season 2026 &nbsp;·&nbsp; Benderbrook Farms &nbsp;·&nbsp; Prepared for Monday Review
+    </div>
+
+</div>
+</body>
+</html>
